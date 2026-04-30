@@ -1,11 +1,12 @@
-import { createComment, createPost, getAllPosts } from "../Controllers/postController.js";
+import { createComment, createPost, getAllPosts } from "../controllers/postController.js";
+import { authMiddleware } from "../middlewares/authMiddleware.js"
 import { Router } from "express";
 const router = Router();
 
-router.get("/", getAllPosts);
+router.get("/", authMiddleware, getAllPosts);
 
-router.post("/", createPost);
+router.post("/", authMiddleware, createPost);
 
-router.post("posts/:id/comments", createComment);
+router.post("/:id/comments", authMiddleware, createComment);
 
 export default router;

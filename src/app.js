@@ -1,13 +1,12 @@
-import express, { json } from "express";
-import postRoutes from "./Routes/postRoutes.js";
-import userRoutes from "./Routes/userRoutes.js";
+import express from "express";
+import postRoutes from "./routes/postRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
 const app = express();
 
 app.use(express.json());
 
-app.use("/posts", postRoutes);
-
 app.use("/users", userRoutes);
+app.use("/posts", postRoutes);
 
 const PORT = process.env.PORT || 3000;
 

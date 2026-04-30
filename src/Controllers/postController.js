@@ -1,4 +1,4 @@
-import * as postService from "../Services/postService.js";
+import * as postService from "../services/postService.js";
 
 export async function getAllPosts (req, res){
     try{
@@ -35,10 +35,10 @@ export async function createComment (req, res) {
     
         const comment = await postService.comment(content, userId, postId);
 
-        res.status(201).json(post)
+        res.status(201).json(comment);
     } catch (error) {
         res.status(500).json({
             message: "Server Error."
-        })
+        });
     }    
 }
