@@ -3,6 +3,8 @@ import { authMiddleware } from "../middlewares/authMiddleware.js"
 import { Router } from "express";
 const router = Router();
 
+//------------ VALIDATION ---------------------
+
 router.get("/", authMiddleware, getAllPosts);
 
 router.post("/", authMiddleware, createPost);
