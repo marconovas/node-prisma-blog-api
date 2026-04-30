@@ -1,7 +1,9 @@
 import { Router } from "express";
-import { createUser } from "../Controllers/userController.js";
+import { createUser, login } from "../controllers/userController.js";
 const router = Router();
 
 router.post("/", createUser);
+
+router.post("/login", login);
 
 export default router;

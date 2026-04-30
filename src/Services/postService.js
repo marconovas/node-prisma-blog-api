@@ -1,4 +1,4 @@
-import prisma from "../Prisma/prismaClient.js";
+import prisma from "../prisma/prismaClient.js";
 
 export async function posts () {
     try{

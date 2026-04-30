@@ -1,5 +1,8 @@
 import bcrypt from "bcrypt";
-import UserService from "../Services/userService.js";
+import jwt from "jsonwebtoken";
+import UserService from "../services/userService.js";
+
+const SECRET = process.env.JWT_SECRET;
 
 export async function createUser (req, res) {
     try{
@@ -27,6 +30,35 @@ export async function createUser (req, res) {
             message: "Server Error."
         });
     }
+}
+
+export async function login (req, res) {
+    const { email, password } = req.body;
+
+    const user = await UserService.findByEmail(email);
+
+    if(!user){
+        return res.status(401).json({
+            message: "Credentials not valid."
+        });
+    }
+
+    const valid = await bcrypt.compare(password, user.password);
+
+    if(!valid){
+        return res.status(401).json({
+            message: "Invalid credentials."
+        });
+    }
+
+    //Token
+    const token = jwt.sign(
+        { userId: user.id },
+        SECRET,
+        { expiresIn: '1h' }
+    );
+
+    res.json({ token });
 }
 
 export async function findById (req, res) {
